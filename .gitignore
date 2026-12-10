@@ -1,0 +1,12 @@
+.DS_Store
+**/.pytest_cache/
+**/__pycache__/
+**/venv/
+**/.next/
+**/node_modules/
+*.db
+*.db.*
+*.bak
+.env
+.env.*
+!.env.example
