@@ -47,7 +47,7 @@ Next.js Page
   -> FastAPI Router
   -> Service
   -> SQLAlchemy Model
-  -> SQLite / PostgreSQL-compatible database
+  -> SQLite database
 ```
 
 ## Project Structure
@@ -285,7 +285,6 @@ Restore requires stopping the backend and replacing the target database with a v
 - Implement secure registration, login, sessions or JWT, and authenticated current-user routing.
 - Replace the temporary learner ID in the frontend.
 - Add automated browser end-to-end tests.
-- Add PostgreSQL support and deployment configuration.
 - Add practice sessions and configurable heart-refill actions.
 - Add historical daily XP charts and deeper streak analytics.
 
@@ -295,16 +294,46 @@ A license has not yet been selected. Ask for explicit approval before adding one
 
 ## Deployment Notes
 
-- Deploy PostgreSQL or another persistent database for production.
-- Set `DATABASE_URL` and `CORS_ALLOWED_ORIGINS`.
-- Run `alembic upgrade head` as part of deployment.
-- Run FastAPI with a production ASGI server:
+### Render + SQLite
+
+SQLite remains the database in production. Configure a Render persistent disk:
+
+1. Create a Render Persistent Disk.
+2. Mount it at `/var/data`.
+3. Set `SQLITE_DATABASE_PATH=/var/data/duolingo.db`.
+4. Set `CORS_ALLOWED_ORIGINS` to the public Vercel frontend origin.
+5. Optionally set `APP_TIMEZONE` and `HEART_RECOVERY_MINUTES`.
+6. Run `alembic upgrade head` before or during deployment startup.
+
+Render disk availability and size-based pricing depend on the current Render plan. Do not store the production SQLite file in `/tmp` or the ephemeral application filesystem.
+
+The included [Render blueprint](/Users/ajaykumar/duolingo-clone/backend/render.yaml) defines the persistent disk, `/var/data` mount, migration pre-deploy command, health check, and Uvicorn startup command.
+
+Recommended Render environment variables:
+
+```env
+SQLITE_DATABASE_PATH=/var/data/duolingo.db
+CORS_ALLOWED_ORIGINS=https://your-app.vercel.app
+APP_TIMEZONE=Asia/Kolkata
+HEART_RECOVERY_MINUTES=30
+```
+
+Run FastAPI with:
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-- Set `NEXT_PUBLIC_API_BASE_URL` to the public backend URL.
+### Vercel
+
+Set the production frontend environment variable:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=https://your-render-service.onrender.com
+```
+
+Do not use `http://localhost:8000` for production Vercel deployments. The frontend will return a configuration error instead of silently using localhost.
+
 - Do not commit `.env`, `.env.local`, SQLite databases, database backups, virtual environments, or credentials.
 
 ## Security and Authentication Note

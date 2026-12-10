@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: llingua-pathlearn-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: llingua-pathlearn-sqlite
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SQLITE_DATABASE_PATH
+        value: /var/data/duolingo.db
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

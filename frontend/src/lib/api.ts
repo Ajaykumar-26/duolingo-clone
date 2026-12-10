@@ -28,6 +28,12 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (!API_BASE_URL) {
+    throw new ApiError(
+      "NEXT_PUBLIC_API_BASE_URL is required in production.",
+    )
+  }
+
   let response: Response
 
   try {

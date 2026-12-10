@@ -3,6 +3,9 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+
+from app.db.database import engine
 
 from app.models import (
     User,
@@ -59,6 +62,9 @@ def root():
 
 @app.get("/health")
 def health_check():
+    with engine.connect() as connection:
+        connection.execute(text("PRAGMA foreign_keys"))
+        connection.execute(text("SELECT 1"))
     return {
         "status": "healthy",
         "service": "backend",
