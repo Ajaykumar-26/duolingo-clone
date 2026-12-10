@@ -2,6 +2,22 @@
 
 Lingua Path Learn is a full-stack language-learning application inspired by Duolingo-style learning paths. It includes course navigation, interactive exercises, persistent learner progress, XP, hearts, streaks, daily goals, achievements, and a leaderboard.
 
+## Live Demo & Deployment
+
+- **Live Application:** [Open Lingua Path Learn](https://duolingo-clone-nu-virid.vercel.app)
+- **GitHub Repository:** [Ajaykumar-26/duolingo-clone](https://github.com/Ajaykumar-26/duolingo-clone)
+- **Backend API:** [Render API](https://duolingo-clone-s03u.onrender.com)
+- **API Documentation:** [Swagger UI](https://duolingo-clone-s03u.onrender.com/docs)
+- **Backend Health Check:** [Check backend health](https://duolingo-clone-s03u.onrender.com/health)
+
+The frontend is deployed on Vercel, the FastAPI backend is deployed on Render, and the application uses SQLite for its database.
+
+```text
+User -> Vercel (Next.js Frontend) -> Render (FastAPI Backend) -> SQLite Database
+```
+
+**Database persistence note:** The current Render free deployment uses ephemeral storage. SQLite data stored there may be lost when the service restarts or is redeployed. Do not treat the live database as durable storage.
+
 ## Features
 
 - Learner registration
